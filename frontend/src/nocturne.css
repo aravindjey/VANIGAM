@@ -378,8 +378,14 @@ p { margin: 0; }
   border-bottom: 1px solid var(--edge);
 }
 
+.v-mast-main {
+  min-width: 0;
+}
+
 .v-mast-main h1 {
   margin: var(--s3) 0 0;
+  font-size: clamp(2.2rem, 5.2vw, 4.6rem);
+  line-height: 1.04;
 }
 
 .v-mast-main em {
@@ -393,6 +399,7 @@ p { margin: 0; }
 }
 
 .v-mast-aside {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: var(--s3);
@@ -417,6 +424,7 @@ p { margin: 0; }
 .sc-line {
   display: block;
   overflow: hidden;
+  padding-bottom: 0.08em;
 }
 
 .v-set-line > span,
@@ -641,6 +649,182 @@ p { margin: 0; }
   cursor: not-allowed;
 }
 
+/* Language switcher pill in the top navigation bar */
+.v-lang {
+  display: inline-grid;
+  grid-template-columns: repeat(3, 1fr);
+  position: relative;
+  border: 1px solid var(--edge-2);
+  border-radius: 999px;
+  background: var(--pit);
+  padding: 2px;
+  vertical-align: middle;
+}
+
+.v-lang-ind {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 2px;
+  width: calc((100% - 4px) / 3);
+  border-radius: 999px;
+  background: var(--lume);
+  transform: translateX(calc(var(--i, 0) * 100%));
+  transition: transform var(--t2) var(--ease);
+  pointer-events: none;
+}
+
+.v-lang button {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+  border: 0;
+  padding: 5px 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--lume-7);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color var(--t1) var(--ease);
+}
+
+.v-lang button:hover {
+  color: var(--lume);
+}
+
+.v-lang button.is-on {
+  color: var(--void);
+  font-weight: 600;
+}
+
+/* Baseline dark controls and readable spacing for plain semantic sections (e.g. /talk, /journey) */
+main > section {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: clamp(88px, 14vh, 140px) 0 var(--s5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+
+main > section h1 {
+  font-size: clamp(2rem, 4.8vw, 3.8rem);
+  line-height: 1.08;
+  margin-bottom: var(--s1);
+}
+
+main > section h2 {
+  font-size: clamp(1.3rem, 2.4vw, 1.9rem);
+  line-height: 1.15;
+  margin-top: var(--s3);
+}
+
+main > section form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+}
+
+main > section form > p {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+main > section button:not(.btn):not(.vg-orb) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--edge-2);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--lume);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    border-color var(--t1) var(--ease),
+    background var(--t1) var(--ease),
+    color var(--t1) var(--ease);
+}
+
+main > section button[type="submit"]:not(.btn):not(.vg-orb) {
+  background: var(--lume);
+  color: var(--void);
+  border-color: var(--lume);
+  font-weight: 600;
+}
+
+main > section button:not(.btn):not(.vg-orb):hover:not(:disabled) {
+  border-color: var(--lume);
+  background: rgba(255, 255, 255, 0.16);
+}
+
+main > section button[type="submit"]:not(.btn):not(.vg-orb):hover:not(:disabled) {
+  background: var(--lume-9);
+  color: var(--void);
+}
+
+main > section button:not(.btn):not(.vg-orb):disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+main > section input:not([type="checkbox"]):not([type="radio"]),
+main > section select,
+main > section textarea {
+  background: var(--pit);
+  border: 1px solid var(--edge-2);
+  border-radius: 8px;
+  padding: 9px 12px;
+  color: var(--lume);
+  max-width: 100%;
+}
+
+main > section select option {
+  background: var(--pit);
+  color: var(--lume);
+}
+
+main > section input:not([type="checkbox"]):not([type="radio"]):focus,
+main > section select:focus,
+main > section textarea:focus {
+  outline: none;
+  border-color: var(--lume);
+}
+
+.v-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.v-steps li {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  color: var(--lume-9);
+}
+
+.v-steps-n {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--lume-5);
+  flex-shrink: 0;
+}
+
 .v-mag {
   display: inline-block;
   transition: transform var(--t2) var(--ease);
@@ -775,7 +959,9 @@ p { margin: 0; }
 }
 
 .v-dial-face {
-  transform: rotate(-90deg);
+  position: relative;
+  display: grid;
+  place-items: center;
 }
 
 .v-dial-track {
@@ -788,8 +974,13 @@ p { margin: 0; }
 }
 
 .v-dial-n {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
   font-family: var(--mono);
-  font-size: 17px;
+  font-size: 24px;
+  font-weight: 600;
   color: var(--lume);
   font-variant-numeric: tabular-nums;
 }
@@ -804,7 +995,7 @@ p { margin: 0; }
 
 .v-meter {
   display: grid;
-  grid-template-columns: 84px 1fr 38px;
+  grid-template-columns: minmax(128px, auto) 1fr 38px;
   align-items: center;
   gap: var(--s2);
 }
