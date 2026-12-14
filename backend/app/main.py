@@ -9,8 +9,10 @@ import asyncio
 import contextlib
 import importlib
 from contextlib import asynccontextmanager
+from pathlib import Path
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
 
 from app.core.config import get_settings
 from app.core.errors import register_exception_handlers
@@ -87,7 +89,28 @@ def create_app() -> FastAPI:
     app.include_router(cohort.router)
     # Later: profiles/startups persistence ...
 
+    if settings.static_dir:
+        _mount_spa(app, Path(settings.static_dir))
+
     return app
+
+
+def _mount_spa(app: FastAPI, static_root: Path) -> None:
+    """Serve built frontend static files and SPA fallback when STATIC_DIR is set."""
+    root = static_root.resolve()
+    index_file = root / "index.html"
+    if not index_file.is_file():
+        return
+
+    @app.get("/{full_path:path}", include_in_schema=False)
+    async def serve_spa(full_path: str) -> FileResponse:
+        if full_path == "api" or full_path.startswith("api/"):
+            raise HTTPException(status_code=404, detail="Not Found")
+        if full_path:
+            candidate = (root / full_path).resolve()
+            if candidate.is_relative_to(root) and candidate.is_file():
+                return FileResponse(candidate)
+        return FileResponse(index_file)
 
 
 app = create_app()

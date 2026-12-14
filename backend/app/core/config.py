@@ -125,6 +125,9 @@ class Settings(BaseSettings):
     rate_limit_per_user_per_min: int = 100
     rate_limit_global_per_min: int = 1000
 
+    # Optional built frontend directory served by FastAPI in single-container deploys
+    static_dir: str = ""
+
     @computed_field  # type: ignore[prop-decorator]
     @property
     def sqlalchemy_url(self) -> str:

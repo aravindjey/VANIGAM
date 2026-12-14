@@ -53,7 +53,10 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
             window.popleft()
 
     async def dispatch(self, request: Request, call_next: RequestResponseEndpoint) -> Response:
-        if request.url.path in ("/health", "/docs", "/openapi.json", "/redoc"):
+        path = request.url.path
+        if path in ("/health", "/docs", "/openapi.json", "/redoc", "/manifest.webmanifest") or (
+            path.startswith(("/assets/", "/scene/"))
+        ):
             return await call_next(request)
 
         now = time.monotonic()

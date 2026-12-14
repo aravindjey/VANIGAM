@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: vanigam
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: AGENT_STORE
+        value: memory
+      - key: STATIC_DIR
+        value: /app/static
+      - key: SECRET_KEY
+        generateValue: true

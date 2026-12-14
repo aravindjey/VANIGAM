@@ -17,7 +17,7 @@ authors = [{ name = "Vanigam" }]
 dependencies = [
     "fastapi>=0.111",
     "uvicorn[standard]>=0.30",
-    "pydantic>=2.7",
+    "pydantic[email]>=2.7",
     "pydantic-settings>=2.3",
     "sqlalchemy[asyncio]>=2.0",
     "asyncpg>=0.29",

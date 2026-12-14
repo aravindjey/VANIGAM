@@ -55,7 +55,7 @@ function Nav() {
       <div className="nav-right">
         {NAV.map((n) => (
           <NavLink key={n.to} to={n.to} className={linkClass}>
-            {t(n.key)}
+            {n.key ? t(n.key) : n.label}
           </NavLink>
         ))}
         <NavLink to="/intel" className={linkClass}>
